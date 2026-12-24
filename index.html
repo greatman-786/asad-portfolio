@@ -366,7 +366,7 @@
     <div class="sec-head fly fly-right">
       <span class="sec-tag">Selected work</span>
       <h2 class="sec-title">Things I've <em>built &amp; shipped</em>.</h2>
-      <p class="sec-intro">Every project below is real and clickable. The Python projects are coded from scratch with their source on GitHub; the AI agents ship with the workflow file so you can import and run them; and the web apps are deployed and running.</p>
+      <p class="sec-intro">Every project below is real, live, and clickable. The Python projects are coded from scratch with their source on GitHub; the AI agents link to full workflow screenshots; and the web apps are deployed and running.</p>
     </div>
 
     <div class="cat-label fly fly-up" id="qa">QA, Testing &amp; Accessibility <span class="count">// Playwright · PyTest · SQL · WCAG · GitHub Actions</span></div>
@@ -643,5 +643,60 @@
   document.querySelectorAll('[data-bg]').forEach(el => bgObserver.observe(el));
 </script>
 
+<!-- AI chat, powered by TensorPass AI Connect. Answers run on the visitor's own AI account. -->
+<aiconnect-chat variant="popup" credit
+  title="Ask about my work"
+  intro="Ask about the projects, the stack behind them, or how I work."
+  placeholder="What have you built with n8n?"
+  system="You answer questions about Asad Ullah, an SEO, AEO and AI automation specialist based in Sialkot, Pakistan. Always call search_work before answering a question about his projects, skills or experience, and answer only from what it returns. Say plainly when you do not know."
+  tool-labels='{"search_work": "Looking through the work"}'
+  suggestions='["What has he built with n8n?", "Does he do QA testing?", "What is his SEO experience?"]'></aiconnect-chat>
+
+<script>
+  const WORK = [
+    { name: 'AI voice agent', area: 'AI automation voice agent vapi n8n gemini',
+      detail: 'A bilingual voice agent built on Vapi, Gemini and n8n that answers calls, qualifies the caller, books appointments and sends follow-ups. Ships as three importable n8n workflows, with 13 published test cases. Repo: github.com/greatman-786/ai-voice-agent' },
+    { name: 'QA portfolio', area: 'QA testing automation playwright pytest ci github actions',
+      detail: 'Test suites in Playwright and PyTest with GitHub Actions running green. Repo: github.com/greatman-786/qa-portfolio' },
+    { name: 'AI testing portfolio', area: 'QA testing AI generated code review',
+      detail: 'Testing work aimed at AI-generated code: finding where it breaks and documenting it so a developer can reproduce it. Repo: github.com/greatman-786/ai-testing-portfolio' },
+    { name: 'Accessibility audit portfolio', area: 'accessibility WCAG audit',
+      detail: '174 accessibility issues documented across 9 sites, audited against WCAG 2.1 AA with a prioritised report. Repo: github.com/greatman-786/accessibility-audit-portfolio' },
+    { name: 'AI automation projects', area: 'automation n8n zapier make python api webhooks',
+      detail: 'Workflow automations in n8n, Zapier and Python: lead generation, content drafting, WhatsApp order confirmation, email and Sheets integrations. Repo: github.com/greatman-786/ai-automation-projects' },
+    { name: 'SEO, AEO and GEO work', area: 'SEO AEO GEO content search console schema profound',
+      detail: 'Content operations and long-form SEO guides for an international cybersecurity brand: answer-engine visibility tracked in Profound and HubSpot across 95 prompts, an audit of 87 published articles that found 37 competing with each other, JSON-LD schema, Search Console and crawl diagnosis. Took over publishing and cleared a seven-week backlog of eleven finished articles in six days.' },
+    { name: 'This site', area: 'website portfolio technical SEO lighthouse',
+      detail: 'Built and audited end to end: zero-error FAQPage JSON-LD, ownership verified in Google Search Console, Lighthouse 100 on SEO and Best Practices, 98 on Accessibility.' },
+    { name: 'Background', area: 'about experience teaching english background contact',
+      detail: 'Asad holds a BS in English and taught English for over a decade in Birmingham and London, which is where the writing comes from. He now works remotely with a US team and teaches IELTS and PTE part-time. Contact: asadullah541989@gmail.com' },
+  ];
+
+  document.querySelector('aiconnect-chat').tools = {
+    async listTools() {
+      return [{
+        name: 'search_work',
+        description: "Search Asad Ullah's projects, skills and background. Returns the entries whose name, area or detail hold the words. Call it with a broad word such as 'automation', 'QA' or 'SEO'.",
+        inputSchema: {
+          type: 'object',
+          properties: { query: { type: 'string', description: 'Words to look for, such as n8n, testing, SEO or accessibility' } },
+          required: ['query'],
+        },
+      }];
+    },
+    async callTool(name, args) {
+      if (name !== 'search_work') { throw new Error('Unknown tool ' + name); }
+      const words = String(args.query).toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = WORK.filter((item) => {
+        const hay = (item.name + ' ' + item.area + ' ' + item.detail).toLowerCase();
+        return words.some((word) => hay.includes(word));
+      });
+      return JSON.stringify(hits.length ? hits : WORK);
+    },
+  };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+  data-site-key="tpk_B8RilSL-YrstncodRX_Amqrc" defer></script>
 </body>
 </html>
