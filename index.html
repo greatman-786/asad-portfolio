@@ -146,7 +146,7 @@
     display: flex; flex-direction: column; min-height: 210px; position: relative; overflow: hidden; }
   .card:hover { transform: translateY(-7px); border-color: rgba(139,123,255,0.4); background: var(--panel); }
   .card-ico { font-size: 25px; margin-bottom: 18px; }
-  .card h4 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 21px; margin-bottom: 9px; letter-spacing: -0.01em; }
+  .card h3, .card h4 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 21px; margin-bottom: 9px; letter-spacing: -0.01em; }
   .card p { color: var(--fog); font-size: 13.5px; line-height: 1.6; flex-grow: 1; }
   .card .foot { margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--violet); display: flex; align-items: center; gap: 6px; }
   .card .live { display: inline-flex; align-items: center; gap: 5px; }
@@ -395,6 +395,26 @@
         <div class="card-ico">🔁</div><h3>CI/CD Pipeline</h3>
         <p>GitHub Actions workflow that spins up a clean environment, installs Playwright, and runs the full test suite on every code change — green ticks on every push.</p>
         <div class="foot"><span class="live">Live</span> · GitHub Actions →</div></a>
+    </div>
+
+    <div class="cat-label fly fly-up">SEO, AEO &amp; Content Tooling <span class="count">// Python · Search Console · schema</span></div>
+    <div class="proj-grid stag">
+      <a href="https://github.com/greatman-786/indexability" target="_blank" class="card">
+        <div class="card-ico">🔎</div><h3>Indexability Checker</h3>
+        <p>Reports every signal that decides whether Google can index a URL: the X-Robots-Tag header, meta robots, canonical, status and robots.txt. Written after a blog went invisible because of a header a reverse proxy was passing through.</p>
+        <div class="foot">Python · technical SEO →</div></a>
+      <a href="https://github.com/greatman-786/query-coverage" target="_blank" class="card">
+        <div class="card-ico">📊</div><h3>Query Coverage Analyser</h3>
+        <p>Groups a Search Console export into themes and shows which themes carry impressions with no page answering them. Turns a thousand rows into a list of briefs worth writing.</p>
+        <div class="foot">Python · AEO · content strategy →</div></a>
+      <a href="https://github.com/greatman-786/style-check" target="_blank" class="card">
+        <div class="card-ico">✏️</div><h3>Style Checker</h3>
+        <p>Checks a draft against a style guide: banned words, word count band, three same-length sentences in a row, retired phrases. Rules live in JSON so it works against whatever guide you write to.</p>
+        <div class="foot">Python · editorial QA →</div></a>
+      <a href="https://github.com/greatman-786/md2docx" target="_blank" class="card">
+        <div class="card-ico">📄</div><h3>md2docx</h3>
+        <p>Turns a Markdown file into a Word document with real tables, shaded header rows and your own fonts and page size. Built for handing documents to people who will never open a Markdown file.</p>
+        <div class="foot">Node.js · docx →</div></a>
     </div>
 
     <div class="cat-label fly fly-up">Python AI Projects <span class="count">// coded from scratch · LangChain · Gemini · ChromaDB</span></div>
@@ -666,6 +686,8 @@
       detail: 'Workflow automations in n8n, Zapier and Python: lead generation, content drafting, WhatsApp order confirmation, email and Sheets integrations. Repo: github.com/greatman-786/ai-automation-projects' },
     { name: 'SEO, AEO and GEO work', area: 'SEO AEO GEO content search console schema profound',
       detail: 'Content operations and long-form SEO guides for an international cybersecurity brand: answer-engine visibility tracked in Profound and HubSpot across the tracked prompt set, an audit of 87 published articles that found 37 competing with each other, JSON-LD schema, Search Console and crawl diagnosis. Took over publishing and cleared a seven-week backlog of eleven finished articles in six days.' },
+    { name: 'SEO and content tooling', area: 'SEO tools python indexability query coverage style checker md2docx',
+      detail: 'Four open source tools built out of that work: an indexability checker that reports every signal deciding whether Google can index a URL, a query coverage analyser that groups a Search Console export into themes and finds the ones no page answers, a style checker that holds a draft to a style guide, and md2docx for turning Markdown into Word with real tables. Repos: github.com/greatman-786/indexability, query-coverage, style-check, md2docx' },
     { name: 'This site', area: 'website portfolio technical SEO lighthouse',
       detail: 'Built and audited end to end: zero-error FAQPage JSON-LD, ownership verified in Google Search Console, Lighthouse 100 on SEO and Best Practices, 98 on Accessibility.' },
     { name: 'Background', area: 'about experience teaching english background contact',
